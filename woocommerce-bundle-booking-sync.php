@@ -1,16 +1,24 @@
 <?php
 /*
 Plugin Name: WooCommerce Bundle Booking Sync
-Description: Custom WooCommerce plugin for syncing stock between bundle products and individual sessions.
-Version: 1.0
+Description: Syncs stock between bundle products and individual session products in WooCommerce.
+Version: 1.1.0
 Author: Twoje Imię
 License: GPL2
 */
 
-// Hook to register the plugin
-add_action('init', 'woocommerce_bundle_booking_sync_init');
-
-function woocommerce_bundle_booking_sync_init() {
-    // Include necessary files for your logic
-    include_once('includes/bundle-sync-functions.php');
+if (!defined('ABSPATH')) {
+    exit;
 }
+
+/**
+ * Bootstrap plugin after plugins are loaded, so WooCommerce APIs are available.
+ */
+function wcbbs_bootstrap(): void {
+    if (!function_exists('WC')) {
+        return;
+    }
+
+    require_once __DIR__ . '/includes/bundle-sync-functions.php';
+}
+add_action('plugins_loaded', 'wcbbs_bootstrap');
